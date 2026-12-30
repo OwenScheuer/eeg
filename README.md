@@ -10,26 +10,26 @@ there yet.
 - [Research brief (PDF, 2 pages)](papers/Scheuer-eeg-research-brief.pdf)
 - [Technical report (PDF)](papers/Scheuer-eeg-technical-report.pdf)
 
-![How often the correct hand was picked, with 95% ranges](figures/scores.png)
+![Balanced accuracy on cued trials, with 95% ranges](figures/scores.png)
 
 **Status:** in progress. Independent high school research, not peer reviewed. Every result here is a
 development result. The held-out people (20, 11 and 2) have never been downloaded, and no final test has been run.
 
 ## Results
 
-Scores are balanced accuracy in people the model had not seen, where guessing gets 50%. Brackets are 95% ranges over people.
+Scores are balanced accuracy on cued trials, averaged over people the model had not seen (cross-validation by person), where guessing gets 50%. Brackets are 95% ranges over people.
 
 | | Experiment | Result | Outcome |
 |---|---|---|---|
 | 1 | [Baseline](docs/BASELINE_REPORT.md) | 61.8% with 64 sensors, 61.1% with 8 | Above chance |
-| 2 | [Eye check](docs/EYE_CHECK_REPORT.md) | Eyes alone 81.7%; brain model unchanged without them | Passed |
+| 2 | [Eye check](docs/EYE_CHECK_REPORT.md) | Eye movements estimated from forehead and temple sensors score 81.7% alone; removing them causes no meaningful drop (−0.1 [−1.3, +1.1], unaligned model) | Passed |
 | 3 | [Alignment and personalization](docs/PERSONALIZATION_REPORT.md) | Label-free alignment +3.6 points, to **64.8%** [61.7, 67.8] | Alignment adopted |
 | 4 | [EEGNet](docs/EEGNET_REPORT.md) | +1.8 [-0.6, +4.3] over the simple model | Not passed |
-| 5 | [Calibration](docs/CALIBRATION_REPORT.md) | Labelled practice +2.3 [-0.2, +4.9] over just wearing it | Not passed |
-| 6 | [Live replay](docs/LIVE_REPLAY_REPORT.md) | 8.1% correct, 2.8% wrong, no hand closed in 89% | Passed, not usable |
+| 5 | [Calibration](docs/CALIBRATION_REPORT.md) | Labelled practice +2.3 [-0.2, +4.9] over unlabelled calibration | Not passed |
+| 6 | [Continuous replay](docs/LIVE_REPLAY_REPORT.md) | 8.1% correct, 2.8% wrong, no hand closed in 89% | Passed, not usable |
 | 7 | [Two-stage decoder](docs/TWO_STAGE_REPORT.md) | 6.4% correct, 25% required | Not passed |
-| 8 | [OpenBMI fair tests](docs/OPENBMI_FAIR_REPORT.md) | PhysioNet model scores **66.7%** [63.4, 70.0] in another lab; extra data adds 0.0 | Transfer passed |
-| 9 | [Dry electrodes](docs/SHIN_REPORT.md) | 54.2% [48.9, 61.0] | Not passed |
+| 8 | [OpenBMI fair tests](docs/OPENBMI_FAIR_REPORT.md) | PhysioNet model scores **66.7%** [63.4, 70.0] on another lab's recordings; extra data adds 0.0 | Transfer passed |
+| 9 | [Dry electrodes](docs/SHIN_REPORT.md) | 54.2% [48.9, 61.0], 8 people | Inconclusive (did not pass) |
 | 10 | [Four electrodes](docs/FOUR_ELECTRODE_REPORT.md) | 63.0% and 64.0%, against 64.8% and 66.7% with eight | Not passed |
 
 ## How it works
@@ -66,7 +66,7 @@ because `configs/` holds their hashes.
 ```
 configs/   splits, exclusions and locked settings
 docs/      data audits, and a plan and report for each experiment
-demo/      pages for the live replay and the recording software
+demo/      pages for the continuous replay and the recording software
 papers/    research brief and technical report
 scripts/   loaders, models, experiments and separate recounts
 tests/     225 tests, on made-up signals
@@ -84,7 +84,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 - The same 83 PhysioNet people were scored in nine of the ten experiments, so chance findings are more likely.
 - Some people may have moved slightly. In OpenBMI, forearm muscles alone pick the correct hand 64.7% of the time. PhysioNet cannot be checked.
-- Live results are replays of recordings. No headset has been worn. The recording software has only run on simulated signals.
+- Continuous results are replays of recordings, not live control. No headset has been worn. The recording software has only run on simulated signals.
 
 ## AI-assisted development
 
