@@ -1,0 +1,21 @@
+# Recordings and anything computed from single people stay local.
+data/
+results/
+recordings/
+*.edf
+*.mat
+*.npy
+*.npz
+*.f32
+demo/index.html
+
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,84 @@
+{
+ "approved": "2026-12-29, by the research lead, before any decoding",
+ "excluded": [
+  {
+   "person": "D01",
+   "run": "NT0",
+   "reason": "copy",
+   "detail": "Byte-for-byte the same file as BW30, which is kept",
+   "same_as": "BW30",
+   "sha256": "1b86ed69da388e9ef5f585250781b13957e2d1a3daf725e71f5284c3c7cb8c30",
+   "recorded": "2022-03-02T10:51:35"
+  },
+  {
+   "person": "D04",
+   "run": "NT0",
+   "reason": "copy",
+   "detail": "Byte-for-byte the same file as BW30, which is kept",
+   "same_as": "BW30",
+   "sha256": "9168451726afc91e7b0ca8298e493f306cc03c4451253d742e3692157285bb66",
+   "recorded": "2022-03-18T13:55:41"
+  },
+  {
+   "person": "D05",
+   "run": "NT0",
+   "reason": "copy",
+   "detail": "Byte-for-byte the same file as BW30, which is kept",
+   "same_as": "BW30",
+   "sha256": "087f4cc830668f6a20c0f37ae0d94ab6a422b1e82cd58cd8b44f719240eb9b2e",
+   "recorded": "2022-03-21T11:10:48"
+  },
+  {
+   "person": "D06",
+   "run": "NT0",
+   "reason": "copy",
+   "detail": "Byte-for-byte the same file as BW30, which is kept",
+   "same_as": "BW30",
+   "sha256": "e3a00b6e7598d6346d4790c324ed6860470e704f90c140bd440c72ebaf36dcfb",
+   "recorded": "2022-03-23T13:14:48"
+  },
+  {
+   "person": "D08",
+   "run": "NT0",
+   "reason": "copy",
+   "detail": "Byte-for-byte the same file as BW30, which is kept",
+   "same_as": "BW30",
+   "sha256": "cc0e7952c86ddcd805f7b7d97132857effd0d079702eb16e479cc9cc3baa4994",
+   "recorded": "2022-03-27T14:15:00"
+  },
+  {
+   "person": "D09",
+   "run": "NT0",
+   "reason": "copy",
+   "detail": "Byte-for-byte the same file as BW30, which is kept",
+   "same_as": "BW30",
+   "sha256": "9433c3db02597c30c9b223a09cf97ac998f82843672d8f2c6397906b359ebbe1",
+   "recorded": "2022-03-31T14:38:16"
+  },
+  {
+   "person": "D10",
+   "run": "NT0",
+   "reason": "copy",
+   "detail": "Byte-for-byte the same file as BW30, which is kept",
+   "same_as": "BW30",
+   "sha256": "93b9aa462bcd7cba224ba103ec7e8a71de869ce96a0bb96ca2797d66dd3e5c53",
+   "recorded": "2022-04-05T15:49:38"
+  },
+  {
+   "person": "D01",
+   "run": "CV300",
+   "reason": "probably another person",
+   "detail": "Dated 2022-02-09, weeks before this person's other runs, and its three most similar runs all come from other people",
+   "sha256": "294c3ebde5053dc1642bf6d86dc5bf2aa8c3b83e3803fa8b44cb60814f274df5",
+   "recorded": "2022-02-09T11:36:00"
+  },
+  {
+   "person": "D10",
+   "run": "BW60",
+   "reason": "probably another person",
+   "detail": "Dated 2022-02-09, weeks before this person's other runs, and its three most similar runs all come from other people",
+   "sha256": "8bd7a13366a139caf6c2ab40743d958ffb929a0f071906a619e7ae985ff19ab2",
+   "recorded": "2022-02-09T13:43:28"
+  }
+ ]
+}

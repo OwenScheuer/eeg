@@ -1,0 +1,8 @@
+Copyright (c) 2026 Owen Scheuer. All rights reserved.
+
+This repository is public so the research can be read and checked. No licence is granted to
+copy, modify, distribute or use the code, in whole or in part, without written permission from
+the author. To ask, open an issue on this repository.
+
+The datasets used (EEGMMIDB via PhysioNet, OpenBMI via GigaDB, Shin 2022 via figshare) belong
+to their owners, are under their own terms, and are not included here.

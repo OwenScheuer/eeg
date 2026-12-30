@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live hand control</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfc,#141416);--ink:light-dark(#1d1d1f,#f2f2f7);--ink2:light-dark(#48484a,#c7c7cc);--ink3:light-dark(#6e6e73,#98989d);--raised:light-dark(#fff,#1b1b1e);--rule:light-dark(#e4e4e8,#2a2a2d);--fill:light-dark(#efeff2,#242427);--skin:light-dark(#dcdce1,#3a3a3f);--crease:light-dark(#c2c2c9,#55555b);--accent:light-dark(#0071e3,#0a84ff);--accent2:light-dark(#005bb8,#409cff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:32px 24px 48px}
+h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin:0}h2{font-size:15px;font-weight:600;margin:0}
+.lede{font-size:17px;line-height:1.5;color:var(--ink2);margin:8px 0 0;max-width:680px}.note{font-size:13px;color:var(--ink3);margin:8px 0 0;max-width:680px}
+.picks{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-top:20px}.picks label{display:grid;gap:4px;font-size:13px;font-weight:500;color:var(--ink3)}
+select,button{font:500 15px/1 inherit;font-family:inherit;color:var(--ink);background:var(--fill);border:0;height:44px;border-radius:22px;padding:0 16px;cursor:pointer}select{font-size:16px;appearance:none;-webkit-appearance:none;padding-right:44px;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 18px center}
+button{background:var(--ink);color:var(--bg);min-width:96px;transition:transform 180ms cubic-bezier(.2,.8,.2,1)}button:active{transform:scale(.96)}:is(select,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stage{margin-top:20px;background:var(--raised);border-radius:28px;padding:28px 24px 24px;box-shadow:inset 0 0 0 1px var(--rule),0 12px 32px rgba(0,0,0,.06)}
+.say{text-align:center;min-height:68px}.say b{display:block;font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1}.say span{color:var(--ink3)}
+svg,canvas{display:block;width:100%}#hands{max-width:600px;margin:12px auto 0;overflow:visible}#hands text{font:500 13px -apple-system,system-ui,sans-serif;fill:var(--ink3)}
+.arm{--c:var(--skin);--k:var(--crease)}.arm.on{--c:var(--accent);--k:var(--accent2)}.arm *{transition:fill 180ms,stroke 180ms}
+.meters{display:grid;gap:16px;max-width:600px;margin:20px auto 0}.meter div{display:flex;justify-content:space-between;font-size:13px;color:var(--ink3)}
+.track{position:relative;height:8px;border-radius:4px;background:var(--fill);margin-top:6px}.track i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--ink3)}.track u{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:1px;background:var(--ink)}
+.lanes{margin-top:32px}.lanes canvas{margin-top:8px}.facts{margin-top:32px}
+@media(max-width:600px){main{padding:24px 16px}h1{font-size:28px}.stage{padding:20px 16px;border-radius:20px}.picks label{flex:1 1 44%}.picks select,.picks button{width:100%}.say b{font-size:28px}#hands text{font-size:24px}}
+@media(prefers-reduced-motion:reduce){button,.arm *{transition:none}button:active{transform:none}}
+</style></head><body><main>
+<h1>Live hand control</h1><p class="lede" id="lede">Someone is told to imagine closing a fist. The hand below moves only when their brain signal says so.</p>
+<div class="picks"><label for="person">Person<select id="person"></select></label><label for="layout">Decoder<select id="layout"><option value="two_stage">Two stages</option><option value="motor8">First version</option><option value="unicorn">First version, Unicorn headset</option></select></label><label for="speed">Speed<select id="speed"><option value="1">Real time</option><option value="2">2×</option><option value="4">4×</option></select></label><button id="play">Pause</button></div>
+<section class="stage" aria-label="Virtual hands"><div class="say"><b id="word">Connecting</b><span id="why"></span></div>
+<svg id="hands" viewBox="0 0 600 324" role="img" aria-label="A left and a right hand. The one being imagined closes."></svg>
+<div class="meters"><div class="meter"><div><span>Resting</span><span>Imagining a movement</span></div><div class="track"><i id="mv"></i><u id="mt"></u></div></div><div class="meter"><div><span>Left</span><span>Right</span></div><div class="track"><i id="hd"></i><u id="hl"></u><u id="hr"></u></div></div></div>
+<p class="note" id="how" style="text-align:center;margin:20px auto 0"></p></section>
+<section class="lanes"><h2>The last 25 seconds</h2><canvas id="time" height="96" role="img" aria-label="What the person was told to imagine, above what the decoder said"></canvas><p class="note">The top row is what the person was told. The decoder never sees it.</p></section>
+<section class="lanes"><h2>Brain signal</h2><canvas id="eeg" height="150" role="img" aria-label="Live signal from sensors C3, Cz and C4"></canvas><p class="note" id="gap">C3 sits over the left side of the brain, which moves the right hand. C4 is the mirror image, and Cz is in the middle. Slow drift is hidden in this picture only.</p></section>
+<p class="note facts" id="facts"></p>
+</main><script>
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)'),css=n=>getComputedStyle(document.body).getPropertyValue(n);
+const WORDS=['Rest','Not sure','Left','Right','Side unclear'],TOLD=['Rest','Left','Right'],SPAN=25;let info,es,key,paused=false,ended=false,now=0,seen=0,upd=null,truth=[],said=[],sig=[],lost=[],part=0,curl=[{x:0,v:0,to:0},{x:0,v:0,to:0}];
+// ---- hands: fingers fold towards the viewer, seen from the palm. c: 0 open, 1 fist
+const F=[[-46,-52,40,30,22],[-16,-60,46,34,24],[15,-57,43,32,23],[44,-45,34,25,20]];
+function finger([x,y,a,b,d],c){const t=[c*1.35,c*2.95,c*3.5],p=[[x,y]];[a,b,d].forEach((l,i)=>{const q=p.at(-1);p.push([q[0]*(1-.04*c),q[1]-l*Math.cos(t[i])])});return p}
+function hand(cx,flip,c,on,name){const line=(p,w,s)=>`<polyline points="${p.map(q=>q.map(v=>v.toFixed(1)).join()).join(' ')}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const th=[[-50,34],[-50-34*(1-c)+10*c,8-2*c],[-50-52*(1-c)+58*c,-22*(1-c)+2*c]];let f='';for(const g of F){const p=finger(g,c);f+=line(p,27,'var(--k)')+line(p,24,'var(--c)')}
+ return`<g class="arm ${on?'on':''}" transform="translate(${cx} 178) scale(${flip} 1)"><path d="M-34 60 L-30 112 H30 L36 60Z" fill="var(--c)" stroke="var(--c)" stroke-width="16" stroke-linejoin="round"/><rect x="-60" y="-62" width="120" height="134" rx="34" fill="var(--c)"/>${f}${line(th,31,'var(--k)')}${line(th,28,'var(--c)')}</g><text x="${cx}" y="318" text-anchor="middle">${name}</text>`}
+let last=0;function frame(ts){const dt=Math.min(.04,(ts-last)/1000||0);last=ts;for(const s of curl){if(still.matches){s.x=s.to;s.v=0}else for(let i=0;i<4;i++){const w=2*Math.PI/.4,h=dt/4;s.v+=(w*w*(s.to-s.x)-2*.85*w*s.v)*h;s.x+=s.v*h}}
+ const c=s=>Math.max(0,Math.min(1.03,s.x)),on=upd?.on||0;$('hands').innerHTML=hand(170,1,c(curl[0]),on<0,'Left hand')+hand(430,-1,c(curl[1]),on>0,'Right hand');if(!paused&&!ended&&seen)now=Math.min(part+upTo,now+dt*+$('speed').value);lanes();eeg();requestAnimationFrame(frame)}
+let upTo=0;const at=t=>part+t;
+// ---- history
+function ctx(id){const c=$(id),r=devicePixelRatio||1,W=c.clientWidth,H=+c.getAttribute('height')/(c.dataset.r||1);if(c.width!==Math.round(W*r)||c.dataset.r!=r){c.dataset.r=r;c.width=Math.round(W*r);c.style.height=H+'px';c.setAttribute('height',H*r)}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);g.font='500 13px -apple-system,system-ui,sans-serif';return[g,W,H]}
+function lanes(){const[g,W]=ctx('time'),L=W<500?0:72,x=t=>L+(1-(now-t)/SPAN)*(W-L),ink=css('--ink'),i3=css('--ink3'),fill=css('--fill'),acc=css('--accent');
+ const row=(list,y,label,name,hot)=>{list.forEach((s,i)=>{const a=Math.max(L,x(s.t)),b=Math.min(W,x(i+1<list.length?list[i+1].t:now));if(b-a<1)return;const h=hot(s);g.fillStyle=h?(label==='Decoder'&&s.k<4?acc:i3):fill;g.beginPath();g.roundRect(a+1,y,Math.max(1,b-a-2),34,Math.min(8,(b-a)/2));g.fill();const w=name(s);if(g.measureText(w).width<b-a-12){g.fillStyle=h?(label==='Decoder'&&s.k<4?'#fff':css('--bg')):i3;g.fillText(w,a+8,y+22)}});if(L){g.fillStyle=ink;g.fillText(label,0,y+22)}};
+ row(truth,4,'Told to',s=>TOLD[s.code]??'',s=>s.code>0);row(said,48,'Decoder',s=>WORDS[s.k],s=>s.k>1)}
+function eeg(){const[g,W,H]=ctx('eeg'),L=32,S=6,x=t=>L+(1-(now-t)/S)*(W-L);['C3','Cz','C4'].forEach((n,j)=>{const y=25+j*50;g.fillStyle=css('--ink3');g.fillText(n,0,y+5);g.strokeStyle=css('--ink2');g.lineWidth=1.5;g.lineJoin='round';g.beginPath();let up=true;for(const s of sig){if(s.t<now-S)continue;if(s.t>now)break;if(s.cut)up=true;const p=[x(s.t),y-Math.max(-24,Math.min(24,s.v[j]*.45))];up?g.moveTo(...p):g.lineTo(...p);up=false}g.stroke()})}
+// ---- meters and words
+const pos=v=>50+50*Math.tanh(v/2.5);function bar(e,v){const p=pos(v);e.style.left=Math.min(50,p)+'%';e.style.width=Math.abs(p-50)+'%'}
+function show(u){upd=u;const half=u?.shown===4?.4:0;curl[0].to=u?.on<0?1:half;curl[1].to=u?.on>0?1:half;$('word').textContent=u?WORDS[u.shown]:'Listening';$('why').textContent=!u?'It needs two seconds of signal first.':u.shown===0?'No movement imagined.':u.shown===1?'Something’s there, but not clear enough to move.':u.shown===4?'Imagining a movement, but it can’t tell which hand.':u.shown===2?'The left hand closes.':'The right hand closes.';bar($('mv'),u?.m||0);bar($('hd'),u?.h||0)}
+function marks(){const s=info.thresholds[$('person').value][$('layout').value];$('mt').style.left=`calc(${pos(s.move)}% - 1px)`;$('hl').style.left=`calc(${pos(-s.hand)}% - 1px)`;$('hr').style.left=`calc(${pos(s.hand)}% - 1px)`}
+const pct=v=>Math.round(v*100)+'%';
+function facts(){const l=$('layout').value,p=info.people[$('person').value][l],a=info.average[l],two=l==='two_stage';$('how').textContent=two?'It first decides whether someone is imagining a movement. Only then does it weigh left against right.':'Bars show how sure it is. A hand closes once both have stayed past the marks for half a second.';$('lede').textContent=`Someone is told to imagine closing a fist, and the hand below moves only when their brain signal says so. It’s an early version: on average a hand closes in about 1 of every ${Math.round(1/(a.correct+a.wrong))} scored trials${two?`. In ${pct(a.side_unclear)} of them it senses imagining but can’t tell which hand.`:`, and it closes almost as often by mistake: ${a.rest_per_minute.toFixed(1)} times per minute of rest, against ${a.imagining_per_minute.toFixed(1)} per minute of imagining.`}`;$('facts').textContent=`For this person, the correct hand closed first in ${pct(p.correct)} of scored trials and the wrong hand in ${pct(p.wrong)}. In the other trials, no hand closed. A hand closed by mistake ${p.false_per_minute.toFixed(1)} times per minute of rest. Average over 83 people: ${pct(a.correct)}, ${pct(a.wrong)} and ${a.false_per_minute.toFixed(1)}. Each person is decoded by a model that never saw them.${l==='unicorn'?' This stream copies a headset: 250 samples a second, uneven delivery and a few lost samples.':''}`}
+function start(){es?.close();key=[...crypto.getRandomValues(new Uint8Array(12))].map(v=>v.toString(16).padStart(2,'0')).join('');paused=ended=false;$('play').textContent='Pause';now=part=upTo=seen=0;truth=[];said=[];sig=[];show(null);marks();facts();
+ es=new EventSource(`/stream?person=${$('person').value}&layout=${$('layout').value}&speed=${$('speed').value}&key=${key}`);const on=(k,f)=>es.addEventListener(k,e=>f(JSON.parse(e.data)));let len=0,cut=true,base=null;
+ on('recording',d=>{part+=len;len=d.seconds;upTo=0;now=part;cut=true;show(null)});
+ on('signal',d=>{seen=1;(d.v[0]||[]).forEach((_,i)=>{const v=d.v.map(r=>r[i]);if(cut||!base)base=[...v];base=base.map((b,j)=>b+.05*(v[j]-b));sig.push({t:at(d.t+i*d.dt),v:v.map((x,j)=>x-base[j]),cut});cut=false});upTo=Math.max(upTo,d.t+(d.v[0]?.length||0)*d.dt);if(at(upTo)-now>.4)now=at(upTo)-.1;while(sig.length>1500)sig.shift()});
+ on('truth',d=>{truth.push({t:at(d.t),code:d.code});if(truth.length>40)truth.shift()});
+ on('lost',()=>{cut=true;show(null);$('word').textContent='Signal lost';$('why').textContent='Hand off. It needs two clean seconds to come back.';if(said.at(-1)?.k!==1)said.push({t:now,k:1})});
+ on('update',d=>{show(d);if(said.at(-1)?.k!==d.shown)said.push({t:at(d.t),k:d.shown});if(said.length>400)said.shift()});
+ on('end',()=>{es.close();ended=true;show(null);$('word').textContent='That’s all three recordings';$('why').textContent='';$('play').textContent='Again'});
+ es.onerror=()=>{if(ended)return;es.close();ended=true;show(null);$('word').textContent='Stream stopped';$('why').textContent='Check that live_server.py is still running.';$('play').textContent='Again'}}
+$('play').onclick=()=>{if(ended)return start();paused=!paused;$('play').textContent=paused?'Play':'Pause';fetch(`/pause?key=${key}&paused=${+paused}`,{method:'POST',headers:{'X-Live':'1'}})};
+for(const i of['person','layout','speed'])$(i).onchange=start;
+fetch('/people').then(r=>r.json()).then(d=>{info=d;for(const p in d.people)$('person').add(new Option(p===d.typical?`${p} (typical)`:p,p));$('person').value=d.typical;start();requestAnimationFrame(frame)});
+window.__live=()=>({upd,now,truth:truth.length,said:said.length,sig:sig.length,curl:curl.map(c=>c.x)});
+</script></body></html>

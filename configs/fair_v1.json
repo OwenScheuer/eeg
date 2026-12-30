@@ -1,0 +1,287 @@
+{
+ "name": "fair_v1",
+ "plan": "docs/OPENBMI_FAIR_PLAN.md",
+ "layouts": {
+  "move": [
+   "FC3",
+   "FC4",
+   "C3",
+   "Cz",
+   "C4",
+   "CP3",
+   "CPz",
+   "CP4"
+  ],
+  "front": [
+   "Fp1",
+   "Fp2",
+   "AF7",
+   "AF3",
+   "AF4",
+   "AF8"
+  ],
+  "back": [
+   "PO3",
+   "POz",
+   "PO4",
+   "O1",
+   "Oz",
+   "O2"
+  ]
+ },
+ "pairs": {
+  "eye": [
+   [
+    "AF7",
+    "AF8"
+   ],
+   [
+    "F7",
+    "F8"
+   ],
+   [
+    "Fp1",
+    "Fp2"
+   ]
+  ],
+  "back": [
+   [
+    "PO3",
+    "PO4"
+   ],
+   [
+    "O1",
+    "O2"
+   ]
+  ]
+ },
+ "pipes": {
+  "move": [
+   "move",
+   null,
+   "post"
+  ],
+  "move_eyeclean": [
+   "move",
+   "eye",
+   "post"
+  ],
+  "move_backclean": [
+   "move",
+   "back",
+   "post"
+  ],
+  "move_precue": [
+   "move",
+   null,
+   "pre"
+  ]
+ },
+ "muscle_bands": [
+  [
+   20,
+   55
+  ],
+  [
+   65,
+   115
+  ]
+ ],
+ "warmup": 15,
+ "prior": 10,
+ "widen": 1.5,
+ "made_up_orders": 1000,
+ "p_max": 0.05,
+ "eye_cost": 0.03,
+ "order_agreement": [
+  0.3,
+  0.7
+ ],
+ "seed": 20261227,
+ "folds": {
+  "openbmi": [
+   [
+    "L16",
+    "L19",
+    "L20",
+    "L50",
+    "L53"
+   ],
+   [
+    "L08",
+    "L12",
+    "L23",
+    "L26",
+    "L45"
+   ],
+   [
+    "L13",
+    "L30",
+    "L35",
+    "L44",
+    "L47"
+   ],
+   [
+    "L27",
+    "L33",
+    "L41",
+    "L51"
+   ],
+   [
+    "L02",
+    "L03",
+    "L10",
+    "L52"
+   ],
+   [
+    "L29",
+    "L32",
+    "L36",
+    "L40"
+   ],
+   [
+    "L06",
+    "L28",
+    "L38",
+    "L48"
+   ],
+   [
+    "L04",
+    "L07",
+    "L17",
+    "L49"
+   ],
+   [
+    "L01",
+    "L05",
+    "L09",
+    "L34"
+   ],
+   [
+    "L18",
+    "L25",
+    "L43",
+    "L54"
+   ]
+  ],
+  "physionet": [
+   [
+    "S008",
+    "S010",
+    "S024",
+    "S031",
+    "S071",
+    "S078",
+    "S083",
+    "S095",
+    "S097"
+   ],
+   [
+    "S009",
+    "S023",
+    "S032",
+    "S041",
+    "S061",
+    "S069",
+    "S091",
+    "S101",
+    "S108"
+   ],
+   [
+    "S012",
+    "S022",
+    "S039",
+    "S045",
+    "S051",
+    "S063",
+    "S073",
+    "S079",
+    "S094"
+   ],
+   [
+    "S006",
+    "S021",
+    "S037",
+    "S043",
+    "S048",
+    "S056",
+    "S062",
+    "S084"
+   ],
+   [
+    "S002",
+    "S020",
+    "S025",
+    "S055",
+    "S060",
+    "S068",
+    "S076",
+    "S077"
+   ],
+   [
+    "S001",
+    "S005",
+    "S030",
+    "S052",
+    "S058",
+    "S066",
+    "S082",
+    "S099"
+   ],
+   [
+    "S019",
+    "S027",
+    "S036",
+    "S049",
+    "S064",
+    "S072",
+    "S080",
+    "S086"
+   ],
+   [
+    "S007",
+    "S015",
+    "S029",
+    "S038",
+    "S053",
+    "S067",
+    "S103",
+    "S105"
+   ],
+   [
+    "S026",
+    "S028",
+    "S046",
+    "S050",
+    "S074",
+    "S081",
+    "S090",
+    "S096"
+   ],
+   [
+    "S011",
+    "S017",
+    "S034",
+    "S047",
+    "S070",
+    "S075",
+    "S085",
+    "S087"
+   ]
+  ]
+ },
+ "code_sha256": {
+  "scripts/run_fair.py": "7a7292f24337c4117bccd015a02872ffd9fd984f564d9960e982c5a4c0a32baf",
+  "scripts/run_openbmi.py": "52cffafb907fca7e60d70cbbf00fe39c90802bc9c30258dcf1956e4464cb615f",
+  "docs/OPENBMI_FAIR_PLAN.md": "d66541a14d3bd3e30ade6e7f1c61a5c47352367c17f703842227db1e051e2e7e",
+  "scripts/openbmi.py": "9d82337c6b9f1149bbfcf1266e8fb4c0485aec413cdda7c36a3a8f4fcb29c5ff",
+  "scripts/personalize.py": "a82736a6d3d0bfee0caafc22e5836e952494e3daffeec7756d06da149ca27319",
+  "scripts/eye_check.py": "68f439f0ed66d34b49ef617908c2d8a1ae1a13800637b69712b81d5f94c01615",
+  "scripts/eeg_baseline.py": "ea277aff7fbe7cc262fad48f7bf98dec328d399c3425b7fe89f8abced2d85dd5",
+  "scripts/audit_physionet_quality.py": "d9fe8418c3e3b77cdee895bf204816c4a22c860b47811c0dfce9fcea1bc1f0d7",
+  "configs/openbmi_split.json": "bef2309f3d64e297f1768392c9fbd2520ddff71a0c0417d8a5e42564f3ed0d30",
+  "configs/openbmi_sha256.txt": "943a0cc77d4fb588cd58823e72ae6f1bad17626074cc8d1d3998f3b2871e0a2c",
+  "configs/physionet_split.json": "cb5a04c73e3e9d1870abfbafb322cef22d27d5fa6a68ad38267331d74f38e7a2",
+  "results/personalize_v1/predictions.csv": "381d876518feedd8123a017e503dbaecd06ec9e5e72c2e7532c60b0117efe690"
+ }
+}

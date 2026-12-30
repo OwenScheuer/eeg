@@ -1,0 +1,225 @@
+{
+ "name": "shin_v1",
+ "plan": "docs/SHIN_PLAN.md",
+ "sensors": [
+  "F3",
+  "Fz",
+  "F4",
+  "C3",
+  "Cz",
+  "C4",
+  "P3",
+  "Pz",
+  "P4",
+  "Po7",
+  "Oz",
+  "Po8",
+  "Fp1",
+  "Fp2"
+ ],
+ "layouts": {
+  "nine": [
+   "F3",
+   "Fz",
+   "F4",
+   "C3",
+   "Cz",
+   "C4",
+   "P3",
+   "Pz",
+   "P4"
+  ],
+  "unicorn": [
+   "Fz",
+   "C3",
+   "Cz",
+   "C4",
+   "Pz",
+   "Po7",
+   "Oz",
+   "Po8"
+  ],
+  "back": [
+   "Pz",
+   "Po7",
+   "Oz",
+   "Po8"
+  ]
+ },
+ "pipes": {
+  "nine": [
+   "nine",
+   false
+  ],
+  "nine_eyeclean": [
+   "nine",
+   true
+  ],
+  "unicorn": [
+   "unicorn",
+   false
+  ],
+  "unicorn_eyeclean": [
+   "unicorn",
+   true
+  ],
+  "back": [
+   "back",
+   false
+  ]
+ },
+ "practice": {
+  "4": [
+   0,
+   2,
+   4
+  ],
+  "6": [
+   0,
+   2,
+   4,
+   6
+  ]
+ },
+ "pull": 10,
+ "prior": 10,
+ "gate": 0.6,
+ "p_max": 0.05,
+ "eye_cost": 0.03,
+ "n_shuffle": 200,
+ "min_steer": 1.5,
+ "no_eye": [
+  "D08"
+ ],
+ "widen": 1.5,
+ "cursor_seconds": 2.0,
+ "speeds": [
+  0.5,
+  1.0,
+  2.0
+ ],
+ "seed": 20261227,
+ "folds": [
+  [
+   "S008",
+   "S010",
+   "S024",
+   "S031",
+   "S071",
+   "S078",
+   "S083",
+   "S095",
+   "S097"
+  ],
+  [
+   "S009",
+   "S023",
+   "S032",
+   "S041",
+   "S061",
+   "S069",
+   "S091",
+   "S101",
+   "S108"
+  ],
+  [
+   "S012",
+   "S022",
+   "S039",
+   "S045",
+   "S051",
+   "S063",
+   "S073",
+   "S079",
+   "S094"
+  ],
+  [
+   "S006",
+   "S021",
+   "S037",
+   "S043",
+   "S048",
+   "S056",
+   "S062",
+   "S084"
+  ],
+  [
+   "S002",
+   "S020",
+   "S025",
+   "S055",
+   "S060",
+   "S068",
+   "S076",
+   "S077"
+  ],
+  [
+   "S001",
+   "S005",
+   "S030",
+   "S052",
+   "S058",
+   "S066",
+   "S082",
+   "S099"
+  ],
+  [
+   "S019",
+   "S027",
+   "S036",
+   "S049",
+   "S064",
+   "S072",
+   "S080",
+   "S086"
+  ],
+  [
+   "S007",
+   "S015",
+   "S029",
+   "S038",
+   "S053",
+   "S067",
+   "S103",
+   "S105"
+  ],
+  [
+   "S026",
+   "S028",
+   "S046",
+   "S050",
+   "S074",
+   "S081",
+   "S090",
+   "S096"
+  ],
+  [
+   "S011",
+   "S017",
+   "S034",
+   "S047",
+   "S070",
+   "S075",
+   "S085",
+   "S087"
+  ]
+ ],
+ "code_sha256": {
+  "scripts/run_shin.py": "20b769b7e75cc4b48939f24ffcd85df1537ad062c9a695b05f01fe74bd0d6f5f",
+  "scripts/shin.py": "778f96059dac277570d7e980c4696377e68262259dc89e4242a091f6835611af",
+  "scripts/run_openbmi.py": "52cffafb907fca7e60d70cbbf00fe39c90802bc9c30258dcf1956e4464cb615f",
+  "scripts/run_live.py": "cf800ad11a65ca34e32c6c5cf3e9c340cd00ffe4a693571d59247638e525689c",
+  "scripts/live.py": "b0f40456f3dfff385ba4197401ed4d5777ad42d0bd1ccb6a9101007eb2db63ae",
+  "scripts/run_calibration.py": "ca1f4299f3fec26a24930a8c1edae5076ce1224b6f102a9b9786fe6f46f0c8eb",
+  "scripts/personalize.py": "a82736a6d3d0bfee0caafc22e5836e952494e3daffeec7756d06da149ca27319",
+  "scripts/eye_check.py": "68f439f0ed66d34b49ef617908c2d8a1ae1a13800637b69712b81d5f94c01615",
+  "scripts/eeg_baseline.py": "ea277aff7fbe7cc262fad48f7bf98dec328d399c3425b7fe89f8abced2d85dd5",
+  "scripts/audit_physionet_quality.py": "d9fe8418c3e3b77cdee895bf204816c4a22c860b47811c0dfce9fcea1bc1f0d7",
+  "configs/shin_split.json": "4c457da04d6d4b6d14f6ba46ee999dac7c4e0cba1a07276cdea281c910cb28c4",
+  "configs/shin_exclusions.json": "9df254867ffae441dc46bf825585501c0950fa1dcb1fa426da3d720cb853efdc",
+  "configs/shin_published_sha256.txt": "e2dd39c7beede1c264578b1130fccee309ad0f355a2e8c87e73090c0296e024f",
+  "configs/physionet_split.json": "cb5a04c73e3e9d1870abfbafb322cef22d27d5fa6a68ad38267331d74f38e7a2",
+  "docs/SHIN_PLAN.md": "cae26e4d92b36065e00d629856100dc6c780c90a2b36cc2e068551deb3d8a094",
+  "results/personalize_v1/predictions.csv": "381d876518feedd8123a017e503dbaecd06ec9e5e72c2e7532c60b0117efe690"
+ }
+}

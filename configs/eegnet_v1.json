@@ -1,0 +1,208 @@
+{
+ "name": "eegnet_v1",
+ "primary": "movement-8, runs 8 and 12, first-of-pair: eegnet minus aligned LDA; wins only if the whole 95% paired interval is above 0, removing eye signals costs eegnet less than 3 points, and with eye signals removed from both it still leads on average",
+ "network": {
+  "F1": 8,
+  "D": 2,
+  "F2": 16,
+  "kernel": 80,
+  "kernel2": 20,
+  "pool1": 5,
+  "pool2": 10,
+  "max_spatial": 1.0,
+  "max_dense": 0.25
+ },
+ "dropout": [
+  0.25,
+  0.5
+ ],
+ "epochs": [
+  10,
+  30,
+  90
+ ],
+ "seeds": 5,
+ "inner_seeds": 2,
+ "inner": 3,
+ "batch": 64,
+ "lr": 0.001,
+ "pull": [
+  1,
+  10,
+  100,
+  1000
+ ],
+ "ft_steps": 60,
+ "ft_lr": 0.003,
+ "n_shuffle": 20,
+ "settings_from": "chosen per fold on the main pipeline, reused by every control",
+ "pipes": {
+  "motor8": [
+   "motor8",
+   null,
+   "post"
+  ],
+  "motor8_eyeclean": [
+   "motor8",
+   "eye",
+   "post"
+  ],
+  "motor8_precue": [
+   "motor8",
+   null,
+   "pre"
+  ],
+  "unicorn": [
+   "unicorn",
+   null,
+   "post"
+  ],
+  "unicorn_eyeclean": [
+   "unicorn",
+   "eye",
+   "post"
+  ],
+  "unicorn_precue": [
+   "unicorn",
+   null,
+   "pre"
+  ],
+  "motor8_unaligned": [
+   "motor8",
+   null,
+   "post"
+  ]
+ },
+ "secondary": [
+  [
+   "motor8:eegnet_ft",
+   "motor8:lda_pers"
+  ],
+  [
+   "motor8:eegnet_ft",
+   "motor8:eegnet"
+  ],
+  [
+   "motor8:eegnet",
+   "motor8_unaligned:eegnet"
+  ]
+ ],
+ "folds": [
+  [
+   "S008",
+   "S010",
+   "S024",
+   "S031",
+   "S071",
+   "S078",
+   "S083",
+   "S095",
+   "S097"
+  ],
+  [
+   "S009",
+   "S023",
+   "S032",
+   "S041",
+   "S061",
+   "S069",
+   "S091",
+   "S101",
+   "S108"
+  ],
+  [
+   "S012",
+   "S022",
+   "S039",
+   "S045",
+   "S051",
+   "S063",
+   "S073",
+   "S079",
+   "S094"
+  ],
+  [
+   "S006",
+   "S021",
+   "S037",
+   "S043",
+   "S048",
+   "S056",
+   "S062",
+   "S084"
+  ],
+  [
+   "S002",
+   "S020",
+   "S025",
+   "S055",
+   "S060",
+   "S068",
+   "S076",
+   "S077"
+  ],
+  [
+   "S001",
+   "S005",
+   "S030",
+   "S052",
+   "S058",
+   "S066",
+   "S082",
+   "S099"
+  ],
+  [
+   "S019",
+   "S027",
+   "S036",
+   "S049",
+   "S064",
+   "S072",
+   "S080",
+   "S086"
+  ],
+  [
+   "S007",
+   "S015",
+   "S029",
+   "S038",
+   "S053",
+   "S067",
+   "S103",
+   "S105"
+  ],
+  [
+   "S026",
+   "S028",
+   "S046",
+   "S050",
+   "S074",
+   "S081",
+   "S090",
+   "S096"
+  ],
+  [
+   "S011",
+   "S017",
+   "S034",
+   "S047",
+   "S070",
+   "S075",
+   "S085",
+   "S087"
+  ]
+ ],
+ "seed": 20261227,
+ "torch": "2.16.0",
+ "code_sha256": {
+  "scripts/run_eegnet.py": "57de02c4b5fcc9a89d34b57580fc8a5663c95b13b82ab6c85a19ef980def8be3",
+  "scripts/eegnet.py": "538a3f6af813caab05dd5982e1d3d5d8c3a66a4d114e6573ff0ee4de9308536a",
+  "scripts/personalize.py": "a82736a6d3d0bfee0caafc22e5836e952494e3daffeec7756d06da149ca27319",
+  "scripts/eye_check.py": "68f439f0ed66d34b49ef617908c2d8a1ae1a13800637b69712b81d5f94c01615",
+  "scripts/eeg_baseline.py": "ea277aff7fbe7cc262fad48f7bf98dec328d399c3425b7fe89f8abced2d85dd5",
+  "scripts/audit_physionet_quality.py": "d9fe8418c3e3b77cdee895bf204816c4a22c860b47811c0dfce9fcea1bc1f0d7",
+  "configs/physionet_split.json": "cb5a04c73e3e9d1870abfbafb322cef22d27d5fa6a68ad38267331d74f38e7a2",
+  "results/personalize_v1/predictions.csv": "381d876518feedd8123a017e503dbaecd06ec9e5e72c2e7532c60b0117efe690",
+  "results/eye_check_v1/predictions.csv": "ce638424271ccb69552b88881897c2e1d5eefb479d72ab6fccf48f392117712d"
+ }
+}

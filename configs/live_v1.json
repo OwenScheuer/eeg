@@ -1,0 +1,200 @@
+{
+ "name": "live_v1",
+ "primary": "movement-8, first-of-pair trials, all three recordings: correct minus wrong activations per trial. Works only if the whole 95% range is above 0, it is above 0 on average with eye signals removed, and false activations average at most 2 per minute of rest",
+ "hop": 20,
+ "span": 16,
+ "prior": 10,
+ "dwell": 4,
+ "off_move": 0.25,
+ "off_hand": 0.5,
+ "half_life": [
+  0.125,
+  0.25,
+  0.5,
+  1.0
+ ],
+ "move": [
+  0,
+  0.1,
+  0.2,
+  0.35,
+  0.5,
+  0.75,
+  1,
+  1.5,
+  2,
+  3,
+  4
+ ],
+ "hand": [
+  0,
+  0.1,
+  0.2,
+  0.35,
+  0.5,
+  0.75,
+  1,
+  1.5,
+  2,
+  3,
+  4
+ ],
+ "limit": 2.0,
+ "aim": 1.5,
+ "inner": 3,
+ "train_ends": [
+  400,
+  480,
+  560,
+  640
+ ],
+ "pipes": {
+  "motor8": [
+   "motor8",
+   null
+  ],
+  "motor8_eyeclean": [
+   "motor8",
+   "eye"
+  ],
+  "unicorn": [
+   "unicorn",
+   null
+  ],
+  "unicorn_eyeclean": [
+   "unicorn",
+   "eye"
+  ]
+ },
+ "blocks": [
+  8,
+  3,
+  21,
+  1,
+  40,
+  13
+ ],
+ "lost": [
+  30,
+  40
+ ],
+ "settings_from": "chosen per fold on movement-8, reused by every control",
+ "folds": [
+  [
+   "S008",
+   "S010",
+   "S024",
+   "S031",
+   "S071",
+   "S078",
+   "S083",
+   "S095",
+   "S097"
+  ],
+  [
+   "S009",
+   "S023",
+   "S032",
+   "S041",
+   "S061",
+   "S069",
+   "S091",
+   "S101",
+   "S108"
+  ],
+  [
+   "S012",
+   "S022",
+   "S039",
+   "S045",
+   "S051",
+   "S063",
+   "S073",
+   "S079",
+   "S094"
+  ],
+  [
+   "S006",
+   "S021",
+   "S037",
+   "S043",
+   "S048",
+   "S056",
+   "S062",
+   "S084"
+  ],
+  [
+   "S002",
+   "S020",
+   "S025",
+   "S055",
+   "S060",
+   "S068",
+   "S076",
+   "S077"
+  ],
+  [
+   "S001",
+   "S005",
+   "S030",
+   "S052",
+   "S058",
+   "S066",
+   "S082",
+   "S099"
+  ],
+  [
+   "S019",
+   "S027",
+   "S036",
+   "S049",
+   "S064",
+   "S072",
+   "S080",
+   "S086"
+  ],
+  [
+   "S007",
+   "S015",
+   "S029",
+   "S038",
+   "S053",
+   "S067",
+   "S103",
+   "S105"
+  ],
+  [
+   "S026",
+   "S028",
+   "S046",
+   "S050",
+   "S074",
+   "S081",
+   "S090",
+   "S096"
+  ],
+  [
+   "S011",
+   "S017",
+   "S034",
+   "S047",
+   "S070",
+   "S075",
+   "S085",
+   "S087"
+  ]
+ ],
+ "seed": 20261227,
+ "code_sha256": {
+  "scripts/run_live.py": "cf800ad11a65ca34e32c6c5cf3e9c340cd00ffe4a693571d59247638e525689c",
+  "scripts/live.py": "b0f40456f3dfff385ba4197401ed4d5777ad42d0bd1ccb6a9101007eb2db63ae",
+  "scripts/run_calibration.py": "ca1f4299f3fec26a24930a8c1edae5076ce1224b6f102a9b9786fe6f46f0c8eb",
+  "scripts/personalize.py": "a82736a6d3d0bfee0caafc22e5836e952494e3daffeec7756d06da149ca27319",
+  "scripts/eye_check.py": "68f439f0ed66d34b49ef617908c2d8a1ae1a13800637b69712b81d5f94c01615",
+  "scripts/eeg_baseline.py": "ea277aff7fbe7cc262fad48f7bf98dec328d399c3425b7fe89f8abced2d85dd5",
+  "scripts/audit_physionet_quality.py": "d9fe8418c3e3b77cdee895bf204816c4a22c860b47811c0dfce9fcea1bc1f0d7",
+  "configs/physionet_split.json": "cb5a04c73e3e9d1870abfbafb322cef22d27d5fa6a68ad38267331d74f38e7a2",
+  "results/personalize_v1/predictions.csv": "381d876518feedd8123a017e503dbaecd06ec9e5e72c2e7532c60b0117efe690",
+  "results/eye_check_v1/predictions.csv": "ce638424271ccb69552b88881897c2e1d5eefb479d72ab6fccf48f392117712d"
+ }
+}

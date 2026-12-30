@@ -1,0 +1,23 @@
+{
+  "dataset": "shin2022_nm000315",
+  "status": "locked",
+  "created": "2026-12-29",
+  "seed": 20261229,
+  "method": "ascending sha256(\"<dataset>:<seed>:<participant_id>\") over all 10 people; first 2 are holdout",
+  "unit": "participant: every run stays in one partition",
+  "generator": "scripts/make_shin_split.py",
+  "development": [
+    "D01",
+    "D02",
+    "D04",
+    "D05",
+    "D06",
+    "D08",
+    "D09",
+    "D10"
+  ],
+  "holdout": [
+    "D03",
+    "D07"
+  ]
+}

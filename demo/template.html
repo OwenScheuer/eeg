@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Left or right fist</title>
+<meta name="claude:search" content="Interactive progress page for an EEG decoder that guesses whether a person is imagining their left or right fist. Compare two models, replay a person's session trial by trial, and see every score against guessing and the target range.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfc,#141416);--ink:light-dark(#1d1d1f,#f2f2f7);--ink2:light-dark(#48484a,#c7c7cc);--ink3:light-dark(#6e6e73,#98989d);
+ --good:light-dark(#1f9d45,#30d158);--raised:light-dark(#fff,#1b1b1e);--rule:light-dark(#e4e4e8,#2a2a2d);--fill:light-dark(#efeff2,#1f1f22);--on:light-dark(#fff,#3a3a3c);--accent:light-dark(#0071e3,#0a84ff);--band:light-dark(#ececf0,#202023);--glass:light-dark(rgba(251,251,252,.72),rgba(28,28,31,.68))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
+h1{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:0}
+.lede{font-size:17px;line-height:1.5;color:var(--ink2);margin:12px 0 0;max-width:680px}
+.sub{color:var(--ink3);margin:4px 0 0;max-width:680px}
+section{margin-top:48px}
+svg{display:block;width:100%;overflow:visible}svg text{font:13px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;fill:var(--ink3);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}#ladder .row:hover text{stroke:var(--fill)}
+.hero{display:grid;gap:12px}#scale{margin-top:28px}
+.watch{margin-top:20px;background:var(--raised);border-radius:28px;padding:28px 24px 24px;box-shadow:inset 0 0 0 1px var(--rule),0 12px 32px rgba(0,0,0,.06)}.watch svg text{stroke:var(--raised)}
+.stage{position:relative;max-width:700px;margin:12px auto 0}.stage canvas,.avg canvas{position:absolute;border-radius:50%;aspect-ratio:1}.stage svg,.avg svg{position:relative}.avg{position:relative}
+#pulse{position:absolute;width:0;height:0}#pulse i{position:absolute;inset:-40px;border:3px solid var(--good);border-radius:50%;opacity:0}
+.lg{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;color:var(--ink3)}.lg i{width:140px;height:8px;border-radius:4px;background:linear-gradient(90deg,light-dark(#0055d7,#64dcff),light-dark(#46a0ff,#0a64ff) 28%,transparent 50%,light-dark(#ffaa3c,#ff6e14) 72%,light-dark(#eb5500,#ffd63c))}
+.picks{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.picks label{display:grid;gap:4px;font-size:13px;font-weight:500;color:var(--ink3)}
+select,button{font:500 15px/1 inherit;font-family:inherit;color:var(--ink);background:var(--fill);border:0;height:44px;border-radius:22px;padding:0 16px;cursor:pointer}select{font-size:16px;max-width:280px;appearance:none;-webkit-appearance:none;padding-right:44px;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 18px center}
+button{transition:transform 180ms cubic-bezier(.2,.8,.2,1)}button:active{transform:scale(.96)}:is(select,button,input,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.verdict{text-align:center;min-height:64px}.verdict b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.verdict span{color:var(--ink3)}
+.cap{text-align:center;margin:4px auto 0}
+.bar{display:flex;align-items:center;gap:12px;margin-top:20px}#play{background:var(--ink);color:var(--bg);min-width:92px}
+input[type=range]{flex:1;height:44px;min-width:60px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ink2) var(--p,0%),var(--fill) var(--p,0%))}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.4)}input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--fill)}input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--ink2)}input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.4)}#clock{font-size:13px;font-weight:500;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+#marks{margin-top:12px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:660px;margin-top:20px}.pair p{text-align:center;margin:4px 0 0;font-weight:600}
+#ladder{margin-top:20px}#ladder .row{cursor:pointer}#ladder .row text.n{fill:var(--ink2)}#ladder .row.b text.n{fill:var(--ink);font-weight:600}
+#ladder .hit{fill:transparent}#ladder .row:hover .hit{fill:var(--fill)}#ladder .row:hover text{stroke:var(--fill)}#ladder .row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+.note{font-size:13px;color:var(--ink3);margin:12px 0 0;max-width:680px}.note.cap{margin-inline:auto}
+#crowd circle{cursor:pointer}#tip{position:fixed;z-index:9;pointer-events:none;transform:translate(-50%,calc(-100% - 12px));background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;max-width:760px;margin-top:12px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px 0 10px 16px;border-bottom:1px solid var(--rule);font-weight:400}th{font-size:13px;font-weight:500;color:var(--ink3)}:is(th,td):first-child{text-align:left;padding-left:0}
+details{border-top:1px solid var(--rule);padding:8px 0}details[open]{padding-bottom:28px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between}summary::after{content:"Show";font-weight:500;font-size:13px;color:var(--ink3)}details[open] summary::after{content:"Hide"}summary::-webkit-details-marker{display:none}
+.warn{background:var(--ink);color:var(--bg);padding:10px 24px;text-align:center;font-weight:600}
+@media(max-width:600px){main{padding:24px 16px}h1{font-size:28px}.watch{padding:16px;border-radius:20px}.picks label,.picks select{width:100%;max-width:none}.verdict b{font-size:22px}th,td{padding-left:10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+</style></head><body>
+<div class="warn" id="warn" hidden>Rehearsal on random noise. The scores are not results.</div>
+<main>
+<header><h1 id="title"></h1><p class="lede" id="lede"></p><svg id="scale" role="img" aria-label="Score between guessing and perfect"></svg></header>
+
+<section><h2>Watch it guess</h2><p class="sub">Each trial, a person was told to imagine closing one fist. The model sees only their brain signal and says which.</p>
+<div class="picks"><label for="person">Person<select id="person"></select></label><label for="selB">Model<select id="selB"></select></label><label for="selA">Compare with<select id="selA"></select></label></div>
+<div class="watch"><div class="verdict" aria-live="off"><b id="v1"></b><span id="v2"></span></div>
+<div class="stage"><canvas id="map" aria-hidden="true"></canvas><div id="pulse"><i></i><i></i></div><svg id="scene" viewBox="0 0 660 270" role="img" aria-label="Head from above, with the imagined fist and the guessed fist on either side"></svg></div>
+<div class="lg">Quieter<i></i>Louder</div><p class="note cap">Brain rhythm compared with just before the cue. Head from above, nose at the top.</p>
+<div class="bar"><button id="play">Play</button><input type="range" id="scrub" min="0" step="0.01" aria-label="Trial"><span id="clock"></span></div>
+<svg id="marks" role="img" aria-label="Correct and wrong guesses, trial by trial"></svg></div></section>
+
+<section><h2>What there is to find</h2><p class="sub">Imagining a hand quiets the movement area on the opposite side of the brain. One trial is messy, but averaged over everyone the pattern shows. Blue is quieter than when imagining the other hand, orange louder.</p>
+<div class="pair"><div><div class="avg"><canvas id="mapL"></canvas><svg id="avL" viewBox="0 0 260 260" role="img" aria-label="Average for left fist: quieter on the right side of the head"></svg></div><p>Imagining left</p></div><div><div class="avg"><canvas id="mapR"></canvas><svg id="avR" viewBox="0 0 260 260" role="img" aria-label="Average for right fist: quieter on the left side of the head"></svg></div><p>Imagining right</p></div></div></section>
+
+<section><h2>Does it help to learn your brain?</h2><p class="sub">Lining people up is the clear win: about 3.6 points, using only signals the headset has already seen, never the answers. Bigger models and tuning to one person land within about two points of each other, too close to call a winner.</p><svg id="steps" style="margin-top:20px" role="img" aria-label="Score of each model, with and without personal tuning"></svg>
+<p class="note">The 8 movement sensors, scored only on each person's second and third recordings, so nothing used for practice is ever tested. Lines are the likely range (95%). EEGNet, a compact neural network, scored 1.8 points above our standard, but the likely range runs from 0.6 below to 4.3 above, so it hasn’t earned the spot.</p></section>
+
+<section><h2>How long until it knows you?</h2><p class="sub">Practising with answers led just wearing the headset by 2.3 points after four minutes. That’s promising, but the likely range still touches zero, so we can’t promise practice is worth it yet.</p><svg id="minutes" style="margin-top:20px" role="img" aria-label="Score against minutes of calibration. Just wearing it rises from 60.1% to 62.7%, practising with answers from 60.1% to 65.0%."></svg>
+<p class="note">Our standard model on the 8 movement sensors, scored on each person's third recording. The minutes come just before it. Upright lines are the likely range (95%). Scores differ a little from the chart above because fewer recordings are scored here.</p></section>
+
+<section><h2>Every model, side by side</h2><p class="sub" id="gap"></p><svg id="ladder" role="group" aria-label="Score of every model, against guessing and the target range"></svg>
+<p class="note">Pick a row to watch that model above. Dots are averages over 83 people the model never trained on; lines are the likely range (95%). People glance at the target, so their eyes alone give it away 82% of the time. Removing the eye signals leaves the movement-area score unchanged.</p></section>
+
+<section><details id="dCrowd"><summary>Scores for each person</summary><svg id="crowd"></svg><p class="note">Pick a dot to watch that person. With 24 trials each, pure guessing would still put most people between 30% and 70%, so trust the average (the triangle) more than any one dot.</p></details>
+<details><summary>Harder questions: spotting rest</summary><div class="scroll"><table id="tasks"></table></div></details>
+<details><summary>All the numbers</summary><div class="scroll"><table id="nums"></table></div><p class="note" id="prov"></p></details></section>
+</main><div id="tip" hidden></div>
+<script>{
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),pc=(v,d=0)=>(v*100).toFixed(d)+'%',signed=v=>(v>=0?'+':'−')+Math.abs(v*100).toFixed(1),side=c=>c==='0'?'left':'right';
+const still=matchMedia('(prefers-reduced-motion: reduce)'),M=D.models,N=D.people.length,act=Int8Array.from(atob(D.act),c=>c.charCodeAt(0)<<24>>24);
+const idx=D.people.map(()=>[]);D.who.forEach((w,i)=>idx[w].push(i));
+for(const m of M)m.score=idx.map(t=>{const h=[0,0],n=[0,0];for(const i of t){const y=+D.label[i];n[y]++;if(m.pred[i]===D.label[i])h[y]++}return(h[0]/n[0]+h[1]/n[1])/2});
+let pulsed=0,a=-1,b=0,t=1,playing=false,last=null,who;const cmp=()=>a>=0&&a!==b;
+// Start on the middle person for the main model, not a flattering one
+who=M[0].score.map((s,i)=>[s,i]).sort((x,y)=>x[0]-y[0]||x[1]-y[1])[N>>1][1];
+$('warn').hidden=!D.rehearsal;
+
+function scale(){const s=$('scale'),W=s.clientWidth,sm=W<520,x=v=>8+(v-.4)/.6*(W-16),m=M[0],y=52;
+ s.setAttribute('height',104);s.innerHTML=`<rect x="8" y="${y-5}" width="${W-16}" height="10" rx="5" fill="var(--fill)"/><rect x="${x(.6)}" y="${y-5}" width="${x(.7)-x(.6)}" height="10" fill="var(--good)" opacity=".75"/><rect x="${x(.5)}" y="${y-5}" width="${Math.max(0,x(m.mean)-x(.5))}" height="10" fill="var(--accent)"/><line x1="${x(.5)}" x2="${x(.5)}" y1="${y-12}" y2="${y+12}" stroke="var(--ink3)" stroke-width="2"/><circle cx="${x(m.mean)}" cy="${y}" r="10" fill="var(--accent)" stroke="var(--bg)" stroke-width="3"/>
+ <text x="${x(m.mean)}" y="${y-24}" text-anchor="middle" style="fill:var(--ink);font-size:17px;font-weight:600">Now ${pc(m.mean,1)}</text><text x="${x(.5)}" y="${y+34}" text-anchor="middle">Guessing 50%</text><text x="${x(.65)}" y="${y+34}" text-anchor="middle">${sm?'Target':'Target 60–70%'}</text><text x="${W-8}" y="${y+34}" text-anchor="end">Perfect</text>`}
+
+// Smooth map from the sensors: blue = quieter, orange = louder. Fades out away from sensors the model can't use
+const G=88,all64=D.pos.map((_,i)=>i),wcache={};
+function weights(on){const key=on.join();if(wcache[key])return wcache[key];const w=new Float32Array(G*G*on.length),a=new Float32Array(G*G),s=2*.15**2;
+ for(let p=0;p<G*G;p++){const x=(p%G+.5)/G*2-1,y=((p/G|0)+.5)/G*2-1;let sum=0;on.forEach((e,k)=>{const d=(x-D.pos[e][0]*.8)**2+(y-D.pos[e][1]*.8)**2,q=Math.exp(-d/s);w[p*on.length+k]=q;sum+=q});a[p]=Math.min(1,sum*1.6);for(let k=0;k<on.length;k++)w[p*on.length+k]/=sum+1e-9}
+ return wcache[key]={w,a}}
+const dark=()=>getComputedStyle(document.body).color.match(/\d+/)[0]>128;
+function heat(cv,val,full,on){cv.width=cv.height=G;const c=cv.getContext('2d'),im=c.createImageData(G,G),{w,a}=weights(on),n=on.length,dk=dark(),cold=dk?[[10,100,255],[100,220,255]]:[[70,160,255],[0,85,215]],hot=dk?[[255,110,20],[255,214,60]]:[[255,170,60],[235,85,0]];
+ for(let p=0;p<G*G;p++){let v=0;for(let k=0;k<n;k++)v+=w[p*n+k]*val[on[k]];const q=Math.tanh(Math.abs(v)/full),r=v<0?cold:hot;for(let z=0;z<3;z++)im.data[p*4+z]=r[0][z]+(r[1][z]-r[0][z])*q*q;im.data[p*4+3]=255*a[p]*Math.min(1,q*1.25)}c.putImageData(im,0,0)}
+const headLines=(cx,cy,R,on)=>`<path d="M${cx-13} ${cy-R+1} Q${cx-3} ${cy-R-6} ${cx} ${cy-R-15} Q${cx+3} ${cy-R-6} ${cx+13} ${cy-R+1}" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--ink3)" stroke-width="2"/>`+D.pos.map(([x,y],i)=>`<circle cx="${(cx+x*R*.8).toFixed(1)}" cy="${(cy+y*R*.8).toFixed(1)}" r="${on.has(i)?2.2:1.4}" fill="var(--ink)" opacity="${on.has(i)?.75:.2}"/>`).join('');
+// The map flows to each new trial on a critically damped spring, from wherever it is now
+const cur=new Float32Array(64),vel=new Float32Array(64);let goalI=-1,hraf=0;
+function flow(i,jump){goalI=i;cancelAnimationFrame(hraf);let p=performance.now();const w=2*Math.PI/.4,step=n=>{const dt=Math.min(.032,(n-p)/1000);p=n;let mv=false;for(let e=0;e<64;e++){const g=act[goalI*64+e]/10;if(jump||still.matches){cur[e]=g;vel[e]=0}else{vel[e]+=(-w*w*(cur[e]-g)-2*w*vel[e])*dt;cur[e]+=vel[e]*dt;if(Math.abs(cur[e]-g)>.03)mv=true}}heat($('map'),cur,5.5,M[b].on);if(mv)hraf=requestAnimationFrame(step)};step(p)}
+
+function run(){const T=idx[who],n=T.length,B=M[b],A=cmp()?M[a]:null,k=Math.max(1,Math.min(n,Math.floor(t+1e-6))),i=T[k-1],truth=D.label[i],g=B.pred[i],ok=g===truth;
+ const count=m=>T.slice(0,k).filter(j=>m.pred[j]===D.label[j]).length,hb=count(B);
+ $('v1').style.color=ok?'var(--good)':'';$('v1').textContent=ok?`Correct: ${side(truth)} fist`:`Wrong: it said ${side(g)}, but it was ${side(truth)}`;
+ $('v2').textContent=`${hb} of ${k} correct so far`+(A?`. Comparison: ${count(A)} of ${k}`:'');
+ const s=new Set(B.on);const sm=$('scene').clientWidth<520,cx=sm?200:330,hx=sm?54:80,vw=sm?400:660;$('scene').setAttribute('viewBox',`0 0 ${vw} 270`);const R=sm?84:112,mp=$('map').style;mp.left=(cx-R)/vw*100+'%';mp.width=2*R/vw*100+'%';mp.top=(142-R)/270*100+'%';flow(i,!playing&&goalI<0);let h=headLines(cx,142,R,s);
+ if(playing&&ok&&!still.matches&&k!==pulsed){const u=$('pulse');u.style.left=(truth==='0'?hx:vw-hx)/vw*100+'%';u.style.top=142/270*100+'%';[...u.children].forEach((e,z)=>e.animate([{transform:'scale(1)',opacity:.8},{transform:`scale(${1.5+z*.35})`,opacity:0}],{duration:600+z*150,easing:'cubic-bezier(.2,.8,.2,1)'}))}pulsed=k;
+ for(const[c,x]of[['0',hx],['1',vw-hx]]){const me=truth===c,gu=g===c;h+=`<circle cx="${x}" cy="142" r="44" fill="none" stroke="${me?(ok?'var(--good)':'var(--ink)'):'var(--rule)'}" stroke-width="${me?4:1.5}"/><circle cx="${x}" cy="142" r="34" fill="${gu?'var(--accent)':'var(--fill)'}"/><text x="${x}" y="147" text-anchor="middle" style="font-weight:600;stroke:none;fill:${gu?'#fff':'var(--ink2)'}">${c==='0'?'Left':'Right'}</text>`+(me?`<text x="${x}" y="84" text-anchor="middle" style="fill:var(--ink);font-weight:600;font-size:15px">Imagined</text>`:'')+(gu?`<text x="${x}" y="212" text-anchor="middle" style="fill:var(--ink);font-weight:600;font-size:15px">Model’s guess</text>`:'')}
+ $('scene').innerHTML=h;
+ const q=$('marks'),W=q.clientWidth,L=A?96:0,x=j=>L+(j+.5)/n*(W-L),r=Math.min(9,(W-L)/n*.38),rows=A?[[B,'var(--good)','Model'],[A,'var(--good)','Comparison']]:[[B,'var(--good)','']];h='';
+ rows.forEach(([m,c,nm],z)=>{const y=16+z*30;h+=`<text x="0" y="${y+4}">${nm}</text>`;for(let j=0;j<n;j++){const hit=m.pred[T[j]]===D.label[T[j]],d=j<k;h+=`<circle cx="${x(j)}" cy="${y}" r="${d?r:2}" fill="${!d?'var(--rule)':hit?c:'var(--bg)'}" stroke="${d?(hit?c:'var(--ink3)'):'none'}" stroke-width="1.5"/>`}});
+ const f=16+rows.length*30;h+=`<text x="${L}" y="${f+2}">Filled = correct, hollow = wrong</text>`;q.setAttribute('height',f+10);q.innerHTML=h;q._x=cx=>Math.max(1,Math.min(n,(cx-q.getBoundingClientRect().left-L)/(W-L)*n+1));
+ $('scrub').min=1;$('scrub').max=n;$('scrub').value=t;$('scrub').style.setProperty('--p',(t-1)/(n-1)*100+'%');$('clock').textContent=`Trial ${k} of ${n}`;$('play').textContent=playing?'Pause':t>=n?'Replay':'Play'}
+
+const LO=.4,HI=.9,groups=[['main','Main model'],['extra',''],['headset','Fewer sensors'],['check','Checks, not brain-reading scores']];
+function ladder(){const s=$('ladder'),W=s.clientWidth,small=W<620,L=small?0:230,R=small?12:64,rh=small?52:36,x=v=>L+(v-LO)/(HI-LO)*(W-L-R);let y=44,h='';const rows=[];
+ for(const[k,g]of groups){const ms=M.map((m,i)=>[m,i]).filter(([m])=>m.kind===k);if(!ms.length)continue;if(g){y+=k==='main'?0:12;h+=`<text x="0" y="${y+14}" style="font-weight:600">${g}</text>`;y+=24}
+  for(const[m,i]of ms){const c=y+(small?36:rh/2),me=i===b;rows.push(`<g class="row ${me?'b':''}" data-i="${i}" tabindex="0" role="button" aria-label="${m.name}, ${pc(m.mean,1)}"><rect class="hit" x="-8" y="${y}" width="${W+16}" height="${rh}" rx="8"/><text class="n" x="0" y="${small?y+18:c+5}">${m.name}</text><line x1="${x(Math.max(LO,m.ci[0]))}" x2="${x(Math.min(HI,m.ci[1]))}" y1="${c}" y2="${c}" stroke="${me?'var(--accent)':'var(--ink3)'}" stroke-width="2" stroke-linecap="round"/><circle cx="${x(m.mean)}" cy="${c}" r="6" fill="${me?'var(--accent)':'var(--ink3)'}" stroke="var(--bg)" stroke-width="2"/><text x="${W}" y="${small?y+18:c+5}" text-anchor="end" style="fill:var(--ink);font-weight:${me?600:400}">${pc(m.mean,1)}</text></g>`);y+=rh}}
+ const bot=y+4;let g=`<rect x="${x(.6)}" y="24" width="${x(.7)-x(.6)}" height="${bot-24}" rx="4" fill="var(--good)" opacity=".13"/><text x="${x(.65)}" y="14" text-anchor="middle">Target</text><line x1="${x(.5)}" x2="${x(.5)}" y1="24" y2="${bot}" stroke="var(--ink3)" stroke-dasharray="4 4"/><text x="${x(.5)}" y="14" text-anchor="middle">Guessing</text>`;
+ for(const v of[.4,.5,.6,.7,.8,.9])g+=`<text x="${x(v)}" y="${bot+18}" text-anchor="${v===HI?'end':v===.4&&small?'start':'middle'}">${Math.round(v*100)}%</text>`;
+ const f=document.activeElement?.dataset?.i;s.setAttribute('height',bot+24);s.innerHTML=g+h+rows.join('');if(f!=null)s.querySelector(`[data-i="${f}"]`)?.focus()}
+
+function steps(){const s=$('steps'),W=s.clientWidth,small=W<620,L=small?0:270,R=small?12:64,rh=small?52:36,lo=.5,hi=.75,x=v=>L+(v-lo)/(hi-lo)*(W-L-R);let y=0,h='';
+ for(const[p,g]of[[0,'Without being told any of your answers'],[1,'After one two-minute practice recording']]){y+=p?12:0;h+=`<text x="0" y="${y+14}" style="font-weight:600">${g}</text>`;y+=24;
+  for(const m of D.steps.filter(m=>m.personal===p)){const c=y+(small?36:rh/2),me=m.standard,q=me?'var(--accent)':'var(--ink3)';h+=`<text x="0" y="${small?y+18:c+5}" style="fill:var(--ink);font-weight:${me?600:400}">${m.name}</text><line x1="${x(m.ci[0])}" x2="${x(m.ci[1])}" y1="${c}" y2="${c}" stroke="${q}" stroke-width="2" stroke-linecap="round"/><circle cx="${x(m.mean)}" cy="${c}" r="6" fill="${q}" stroke="var(--bg)" stroke-width="2"/><text x="${W}" y="${small?y+18:c+5}" text-anchor="end" style="fill:var(--ink);font-weight:${me?600:400}">${pc(m.mean,1)}</text>`;y+=rh}}
+ for(const v of[.5,.55,.6,.65,.7,.75])h+=`<text x="${x(v)}" y="${y+18}" text-anchor="${v===hi?'end':v===lo&&small?'start':'middle'}">${Math.round(v*100)}%${v===lo&&!small?' (guessing)':''}</text>`;s.setAttribute('height',y+24);s.innerHTML=h}
+
+function minutes(){const s=$('minutes'),W=s.clientWidth,small=W<620,T=16,H=small?260:300,L=40,R=small?12:220,lo=.55,hi=.7,x=v=>L+12+v/4*(W-L-R-12),y=v=>T+(hi-v)/(hi-lo)*(H-T);let h='';
+ for(const v of[.55,.6,.65,.7])h+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ink3)" opacity=".2"/><text x="0" y="${y(v)+4}">${Math.round(v*100)}%</text>`;
+ for(const v of[0,1,2,3,4])h+=`<text x="${x(v)}" y="${H+20}" text-anchor="${v===4&&small?'end':'middle'}">${v}${v===4?' min':''}</text>`;
+ for(const[k,c,d,name]of[['free','var(--ink3)',4,'Just wearing it'],['label','var(--accent)',-4,'Practising with answers']]){const p=D.minutes[k];
+  h+=p.map((m,i)=>i||k==='label'?`<line x1="${x(m.min)+(i?d:0)}" x2="${x(m.min)+(i?d:0)}" y1="${y(Math.min(hi,m.ci[1]))}" y2="${y(Math.max(lo,m.ci[0]))}" stroke="${c}" stroke-width="2" stroke-linecap="round" opacity=".35"/>`:'').join('');
+  h+=`<polyline points="${p.map((m,i)=>`${x(m.min)+(i?d:0)},${y(m.mean)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`+p.map((m,i)=>`<circle cx="${x(m.min)+(i?d:0)}" cy="${y(m.mean)}" r="5" fill="${c}" stroke="var(--bg)" stroke-width="2"><title>${name}, about ${m.min.toFixed(1)} minutes: ${pc(m.mean,1)}, likely range ${pc(m.ci[0],1)} to ${pc(m.ci[1],1)}</title></circle>`).join('');
+  const e=p[4];if(!small)h+=`<text x="${W-R+8}" y="${y(e.mean)+5}" style="fill:var(--ink);font-weight:${k==='label'?600:400}">${name} ${pc(e.mean,1)}</text>`}
+ if(small)for(const[i,k,c,name]of[[0,'label','var(--accent)','Practising with answers'],[1,'free','var(--ink3)','Just wearing it']])h+=`<circle cx="6" cy="${H+44+i*22}" r="5" fill="${c}"/><text x="18" y="${H+49+i*22}" style="fill:var(--ink)">${name}</text><text x="${W}" y="${H+49+i*22}" text-anchor="end" style="fill:var(--ink)">${pc(D.minutes[k][4].mean,1)} at 4 min</text>`;
+ s.setAttribute('height',H+(small?76:28));s.innerHTML=h}
+
+// Dots move on critically damped springs from wherever they are now
+let dots=[],raf=0;
+function crowd(jump){if(!$('dCrowd').open)return;const s=$('crowd'),W=s.clientWidth,L=W<520?0:110,R=12,x=v=>L+v*(W-L-R),r=W<520?3.5:5;let h='',top=20,sm=W<520;const goal=[];
+ [...(cmp()?[[a,'Comparison','var(--ink3)']]:[]),[b,'Model','var(--accent)']].forEach(([mi,nm,c],j)=>{const m=M[mi],st={},peak=Math.max(...Object.values(m.score.reduce((o,v)=>{const q=Math.round(v*(sm?20:32));o[q]=(o[q]||0)+1;return o},{}))),base=top+(sm?22:8)+peak*(r*2+1);top=base+24;m.score.forEach((v,i)=>{const q=Math.round(v*(W<520?20:32));st[q]=(st[q]||0)+1;goal.push([x(q/(W<520?20:32)),base-r-2-(st[q]-1)*(r*2+1),c,i,j])});
+  h+=`<line x1="${L}" x2="${W-R}" y1="${base}" y2="${base}" stroke="var(--rule)"/><text x="0" y="${sm?base-peak*(r*2+1)-10:base-24}">${nm}</text><text x="${sm?W:0}" y="${sm?base-peak*(r*2+1)-10:base-4}" text-anchor="${sm?'end':'start'}" style="fill:var(--ink);font-weight:600">avg ${pc(m.mean,1)}</text><path d="M${x(m.mean)} ${base+2} l-5 9 h10 z" fill="${c}"/>`});
+ h+=`<line x1="${x(.5)}" x2="${x(.5)}" y1="8" y2="${top-6}" stroke="var(--ink3)" stroke-dasharray="4 4"/>`;for(const v of[0,.25,.5,.75,1])h+=`<text x="${x(v)}" y="${top+10}" text-anchor="${v===1?'end':v===0?'start':'middle'}">${v*100}%${v===.5?' (guessing)':''}</text>`;
+ s.setAttribute('height',top+16);s.innerHTML=h+goal.map(([,,c,i,j])=>`<circle r="${r}" fill="${c}" data-p="${i}" data-j="${j}" stroke="${i===who?'var(--ink)':'var(--bg)'}" stroke-width="${i===who?3:1}"/>`).join('');
+ const els=[...s.querySelectorAll('[data-p]')];dots=goal.map((g,i)=>{const o=dots.length===goal.length?dots[i]:null;return{el:els[i],gx:g[0],gy:g[1],x:o&&!jump?o.x:g[0],y:o&&!jump?o.y:g[1],vx:o?.vx||0,vy:o?.vy||0}});
+ els.filter(e=>+e.dataset.p===who).forEach(e=>e.parentNode.append(e));
+ cancelAnimationFrame(raf);let p=performance.now();const w=2*Math.PI/.4,step=n=>{const dt=Math.min(.032,(n-p)/1000);p=n;let mv=false;for(const d of dots){if(still.matches||jump){d.x=d.gx;d.y=d.gy}else for(const q of['x','y']){const v='v'+q;d[v]+=(-w*w*(d[q]-d['g'+q])-2*w*d[v])*dt;d[q]+=d[v]*dt;if(Math.abs(d[q]-d['g'+q])>.1||Math.abs(d[v])>2)mv=true}d.el.setAttribute('cx',d.x);d.el.setAttribute('cy',d.y)}if(mv)raf=requestAnimationFrame(step)};step(p)}
+
+function words(){const B=M[b];$('selA').value=a;$('selB').value=b;$('person').value=who;
+ if(!cmp()){$('gap').textContent=`Selected: ${B.name}. Choose “Compare with” above to see if another model is really better.`;return}
+ const A=M[a],d=B.score.map((v,i)=>v-A.score[i]),mean=d.reduce((p,c)=>p+c)/N;let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,bs=[...Array(4000)].map(()=>{let s=0;for(let i=0;i<N;i++)s+=d[rnd()*N|0];return s/N}).sort((p,q)=>p-q),lo=bs[100],hi=bs[3899];
+ $('gap').textContent=`${lo>0||hi<0?'The gap looks real':'Too close to call'}: “${B.name}” is ${Math.abs(mean*100).toFixed(1)} points ${mean>=0?'ahead of':'behind'} “${A.name}” (likely range ${signed(lo)} to ${signed(hi)}).`}
+function all(jump){scale();run();steps();minutes();ladder();crowd(jump);words()}
+function go(v){playing=v;last=null;if(v){if(t>=idx[who].length)t=1;requestAnimationFrame(tick)}run()}
+let shown=0;function tick(n){if(!playing)return;if(last!=null)t+=(n-last)/1000*1.1;last=n;const e=idx[who].length;if(t>=e){t=e;playing=false}const k=Math.floor(t);if(k!==shown||!playing){shown=k;run()}else{$('scrub').value=t;$('scrub').style.setProperty('--p',(t-1)/(e-1)*100+'%')}if(playing)requestAnimationFrame(tick)}
+const choose=i=>{b=i;all()},person=i=>{who=i;t=1;playing=false;all()};
+$('selB').innerHTML=M.map((m,i)=>`<option value="${i}">${m.name}</option>`).join('');$('selA').innerHTML='<option value="-1">Nothing</option>'+$('selB').innerHTML;
+$('person').innerHTML=D.people.map((p,i)=>`<option value="${i}">${p}</option>`).join('');
+$('selB').onchange=e=>choose(+e.target.value);$('selA').onchange=e=>{a=+e.target.value;all()};$('person').onchange=e=>person(+e.target.value);
+$('ladder').onclick=e=>{const r=e.target.closest('.row');if(r)choose(+r.dataset.i)};$('ladder').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(+e.target.dataset.i)}};
+$('play').onclick=()=>go(!playing);$('scrub').oninput=e=>{playing=false;t=+e.target.value;run()};
+$('marks').onclick=e=>{playing=false;t=Math.floor($('marks')._x(e.clientX));run()};$('dCrowd').ontoggle=()=>crowd(true);
+$('crowd').onclick=e=>{const p=e.target.dataset.p;if(p!=null){person(+p);$('person').scrollIntoView({behavior:still.matches?'auto':'smooth',block:'center'})}};
+$('crowd').onpointermove=e=>{const p=e.target.dataset?.p,q=$('tip');q.hidden=p==null;if(p!=null){const m=M[+e.target.dataset.j===0&&cmp()?a:b];q.textContent=`${D.people[p]}: ${pc(m.score[p])}`;q.style.left=Math.max(60,Math.min(innerWidth-60,e.clientX))+'px';q.style.top=e.clientY+'px'}};$('crowd').onpointerleave=()=>$('tip').hidden=true;
+const m0=M[0],P=D.tasks,short=.6-m0.mean,df=D.avg[0].map((v,i)=>v-D.avg[1][i]),mx=Math.max(...df.map(Math.abs));
+for(const[z,sg]of[['L',1],['R',-1]]){$('av'+z).innerHTML=headLines(130,140,110,new Set(all64));const y=$('map'+z).style;y.left=y.top=0;y.left=20/260*100+'%';y.top=30/260*100+'%';y.width=220/260*100+'%'}
+function averages(){heat($('mapL'),df,mx*.6,all64);heat($('mapR'),df.map(v=>-v),mx*.6,all64)}averages();
+new MutationObserver(()=>{averages();flow(goalI,true)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{averages();flow(goalI,true)});
+$('title').textContent=m0.ci[0]>.5&&D.primary.p<.05?`It picks the correct fist ${pc(m0.mean)} of the time`:'It can’t reliably tell left from right yet';
+$('lede').textContent=`Guessing gets 50%. Careful published studies mostly land at 60 to 70%, ${short>0?`so there’s at least ${(short*100).toFixed(1)} points to gain.`:`so this is at the low end, with about ${((.7-m0.mean)*100).toFixed(0)} points to the top.`}`;
+$('tasks').innerHTML=`<tr><th>All 64 sensors</th><th>Score</th><th>Guessing</th><th>By type</th></tr><tr><td>Imagining or resting</td><td>${pc(P.rest.balanced,1)}</td><td>50%</td><td>rest ${pc(P.rest.recall[0])}, imagining ${pc(P.rest.recall[1])}</td></tr><tr><td>Left, right or rest</td><td>${pc(P.three.balanced,1)}</td><td>33%</td><td>left ${pc(P.three.recall[0])}, right ${pc(P.three.recall[1])}, rest ${pc(P.three.recall[2])}</td></tr>`;
+$('nums').innerHTML='<tr><th>Model</th><th>Score</th><th>Likely range</th><th>Left right</th><th>Right right</th></tr>'.replace('Left right','Left correct').replace('Right right','Right correct')+M.map(m=>`<tr><td>${m.name}</td><td>${pc(m.mean,1)}</td><td>${pc(m.ci[0],1)} to ${pc(m.ci[1],1)}</td><td>${pc(m.recall[0],1)}</td><td>${pc(m.recall[1],1)}</td></tr>`).join('');
+$('prov').textContent=`Baseline v1, PhysioNet EEGMMIDB v1.0.0, 83 development people, 1,992 first-of-pair trials. Balanced accuracy, 10-fold testing by person. Locked settings ${D.config}. The 20 holdout people are untouched. Comparisons on this page are exploratory; the planned tests are in the report.`;
+all(true);let ww=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ww){ww=innerWidth;all(true)}});
+window.__demo={scores:()=>M.map(m=>[m.id,m.score.reduce((p,c)=>p+c)/N,m.mean])};
+}</script></body></html>
